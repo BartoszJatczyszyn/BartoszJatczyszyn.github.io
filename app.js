@@ -1954,7 +1954,9 @@ function newton(){
     cur.classList.toggle("label", !!l);
     cur.classList.toggle("hover", !l && !!e.target.closest("a,button,.bubble,.card,[data-i],.cchip"));
   });
-  (function loop(){ rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+  let ringRaf = 0;
+  function loop(){ rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; ringRaf = (Math.abs(mx - rx) > .1 || Math.abs(my - ry) > .1) ? requestAnimationFrame(loop) : 0; }
+  addEventListener("pointermove", () => { if (!ringRaf) ringRaf = requestAnimationFrame(loop); }, { passive: true });
 })();
 
 document.addEventListener("pointerdown", e => {
@@ -1979,7 +1981,7 @@ const measureDoc = () => { docH = document.documentElement.scrollHeight - innerH
 new ResizeObserver(measureDoc).observe(document.body);
 const trackFill = $(".track-fill"), runnerEl = $(".runner"), headerEl = $("header.top");
 function onScroll(){
-  if (scrollQueued) return; scrollQueued = true;
+  if (lenis || scrollQueued) return; scrollQueued = true;
   requestAnimationFrame(() => { scrollQueued = false; paintScroll(); });
 }
 function paintScroll(){
@@ -2180,18 +2182,19 @@ $("#langBtn").addEventListener("click", () => {
 
 
 /* ═══════════════════════════ polish: smooth scroll, parallax, feedback ═══════════════════════════ */
-let lenis = null;
+let lenis = null, lastFxY = -1;
 function initLenis(){
   try {
-    lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, prevent: n => !!(n.closest && (n.closest("dialog") || n.closest(".map-wrap"))) });
-    const loop = t => { lenis.raf(t); requestAnimationFrame(loop); };
+    lenis = new Lenis({ lerp: .1, wheelMultiplier: .9, smoothWheel: true, prevent: n => !!(n.closest && (n.closest("dialog") || n.closest(".map-wrap"))) });
+    /* one rAF per frame: Lenis moves the page, then the scroll effects read the same position */
+    const loop = t => { lenis.raf(t); if (scrollY !== lastFxY){ lastFxY = scrollY; scrollFx(); paintScroll(); } requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     document.documentElement.classList.add("has-lenis");
   } catch(e){ lenis = null; }
 }
 if (matchMedia("(pointer:fine)").matches && !reduced){
-  const ls = document.createElement("script"); ls.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
-  ls.onload = () => window.Lenis && initLenis(); document.head.appendChild(ls);
+  if (window.Lenis) initLenis();
+  else { const ls = document.createElement("script"); ls.src = "lenis.min.js"; ls.onload = () => window.Lenis && initLenis(); document.head.appendChild(ls); }
 }
 /* lazily-rendered sections can change height on the way; settle on the target once scrolling ends */
 const settleOn = el => { let n = 0; const fix = () => { const top = el.getBoundingClientRect().top - 80; if (Math.abs(top) > 6 && n++ < 3){ scrollTo({ top: scrollY + top, behavior: n > 1 ? "auto" : "smooth" }); } else removeEventListener("scrollend", fix); }; addEventListener("scrollend", fix); setTimeout(() => removeEventListener("scrollend", fix), 4000); };
@@ -2207,18 +2210,19 @@ document.addEventListener("click", e => {
 
 /* hero parallax + marquee drift, one rAF per frame */
 let ticking = false;
+const heroTextEl = $(".hero-text"), mindArtEl = $(".mind-art"), mqRows = $$(".mq-row");
 function scrollFx(){
   ticking = false;
   const y = scrollY, h = innerHeight;
   if (y < h * 1.2 && !reduced && vw > 900){
-    $(".hero-text").style.transform = `translateY(${y * .28}px)`;
-    $(".hero-text").style.opacity = Math.max(0, 1 - y / (h * .75));
-    $(".mind-art").style.transform = `translateY(${y * -.12}px) scale(${1 - Math.min(y / h, 1) * .08})`;
+    heroTextEl.style.transform = `translateY(${y * .28}px)`;
+    heroTextEl.style.opacity = Math.max(0, 1 - y / (h * .75));
+    mindArtEl.style.transform = `translateY(${y * -.12}px) scale(${1 - Math.min(y / h, 1) * .08})`;
   }
-  const rows = $$(".mq-row");
+  const rows = mqRows;
   if (rows.length && !reduced){ rows[0].style.transform = `translateX(${-y * .12}px)`; rows[1].style.transform = `translateX(${y * .12 - 200}px)`; }
 }
-addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(scrollFx); } }, { passive: true });
+addEventListener("scroll", () => { if (!lenis && !ticking){ ticking = true; requestAnimationFrame(scrollFx); } }, { passive: true });
 
 /* pointer spotlight inside surfaces */
 const SPOT = ".card,.panel:not(.map-panel),.tool-group,.cp-card,.medal-card,.stat-card,.travel-stats div";

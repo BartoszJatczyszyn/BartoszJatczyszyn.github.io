@@ -78,7 +78,7 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;m
 
 /* ═══════════════ header ═══════════════ */
 header.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.top.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+header.top.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
 .logo{position:relative;border:0;background:none;width:58px;height:44px;padding:0;display:grid;place-items:center;transition:transform .4s var(--spring)}
 .logo:hover{transform:rotate(-6deg) scale(1.08)}
@@ -1512,3 +1512,8 @@ button,.card,.chip,.cchip,.cont,.kicker,.bubble{-webkit-user-select:none;user-se
 #commitPanel{display:flex;flex-direction:column}
 #commitPanel .bars{flex:1 1 auto;height:auto;min-height:250px}
 @media (max-width:520px){#commitPanel .bars{min-height:220px}}
+
+/* ═══════════════ scroll smoothness ═══════════════ */
+html{-webkit-text-size-adjust:100%}
+header.top{transform:translateZ(0)}
+.hero-text,.mind-art,.mq-row,.track-fill,.runner{backface-visibility:hidden}
