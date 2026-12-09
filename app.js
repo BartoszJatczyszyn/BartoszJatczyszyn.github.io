@@ -234,6 +234,14 @@ const PROJECTS = [
     en:P("A bank statement turned into a clear picture of spending.","Finance · local",
       "Bank and broker statements become a dashboard, analysis and a portfolio. No account, no server.",
       ["Recognises the statement, no setup", "Spots subscriptions and impulse buys", "Envelopes and a savings plan", "Money in cents, medians not means"]) },
+  { name:"Kadromat", cover:"kadromat-1-cover|w", app:"https://kadromat.patobox.workers.dev/", icon:"📸", c:"#2ec4b6", cat:"own", team:1,
+    tags:["Swift","SwiftUI","Apple Vision","TypeScript","MediaPipe","PWA","Kotlin"],
+    pl:P("Z setek zdjęć z wyjazdu zostają te najlepsze, ułożone w foldery.","Zdjęcia · lokalnie",
+      "Przegląda folder ze zdjęciami i filmami, odsiewa podobne ujęcia i duplikaty, wybiera najładniejsze i układa je po krajach i regionach. Aplikacja na Maca, PWA i Android.",
+      ["Z każdej serii zostaje najlepsze ujęcie, a wady krytyczne obniżają ocenę","Perełki, lista na Instagram i do druku, z uzasadnieniem wyboru","Eksport, który otworzy Windows, Android, iPhone i Mac","Wszystko liczy się na urządzeniu, zdjęcia nigdzie nie wychodzą"]),
+    en:P("Hundreds of trip photos cut down to the best ones, sorted into folders.","Photos · local",
+      "It scans a folder of photos and videos, weeds out near-duplicates, picks the best shots and files them by country and region. A Mac app, a PWA and an Android app.",
+      ["The best shot of each burst stays, critical flaws pull the score down","Highlights, an Instagram list and a print list, each with a reason","An export that opens on Windows, Android, iPhone and Mac","Everything runs on the device, photos never leave it"]) },
   { name:"PatoBox", cover:"patobox-1|w", app:"https://gra.patobox.workers.dev/scena/", icon:"🎉", c:"#ff4b6e", cat:"own", team:1,
     tags:["TypeScript","WebSockets","Cloudflare Workers","Durable Objects","Vite","Web Audio"],
     pl:P("Gra imprezowa: telefon to kontroler, telewizor to scena.","Gra imprezowa",
@@ -379,7 +387,7 @@ const LANGS = [
 ];
 const LANG_COUNT = 21;
 const COMMITS_MONTHLY = [56,45,20,9,17,0,11,173,128,234,333,467];
-const COMMITS_PROJECT = [["📝","Inquisitio",751],["🩺","JournAI",544],["🌍","GlobeQuest",500],["🥗","JTCJ",134],["🧾","Kwit",118],["🎉","PatoBox",107],["🏢","OfficeFlow",37],["⌚","GarminReport",25]];
+const COMMITS_PROJECT = [["📝","Inquisitio",751],["🩺","JournAI",544],["🌍","GlobeQuest",500],["🥗","JTCJ",134],["🧾","Kwit",118],["🎉","PatoBox",107],["🏢","OfficeFlow",37],["⌚","GarminReport",25],["📸","Kadromat",21]];
 const RAP = ["Taco Hemingway · Marmur","Taco Hemingway · Café Belga","Taco Hemingway · Pocztówka z WWA, lato '19","Quebonafide · Egzotyka","Quebonafide · Romantic Psycho","Taconafide · Soma 0,5 mg","Taco Hemingway · Jarmark"];
 
 const BUBBLES = [
@@ -1391,7 +1399,7 @@ new IntersectionObserver(([en], obs) => {
 }, { rootMargin: "300px" }).observe($("#mapPanel"));
 
 /* ═══════════════════════════ project case studies ═══════════════════════════ */
-const SLUGS = { "Mentalio":"mentalio","Scholario":"scholario","Raporty GIS":"gis","Comarch Loyalty Management":"clm","HR System":"hr","Inquisitio":"inquisitio","GlobeQuest":"globequest","JournAI":"journai","JTCJ":"skladomat","Kwit":"kwit","PatoBox":"patobox","OfficeFlow":"officeflow","Randkomat":"randkomat","GarminReport":"garminreport","FireRisk":"firerisk","CarControl":"carcontrol","Wolność dla łapek":"lapki","QoS w SDN":"qos","Domowy alarm":"alarm","Movie Analyzer":"movies" };
+const SLUGS = { "Mentalio":"mentalio","Scholario":"scholario","Raporty GIS":"gis","Comarch Loyalty Management":"clm","HR System":"hr","Inquisitio":"inquisitio","GlobeQuest":"globequest","JournAI":"journai","JTCJ":"skladomat","Kwit":"kwit","Kadromat":"kadromat","PatoBox":"patobox","OfficeFlow":"officeflow","Randkomat":"randkomat","GarminReport":"garminreport","FireRisk":"firerisk","CarControl":"carcontrol","Wolność dla łapek":"lapki","QoS w SDN":"qos","Domowy alarm":"alarm","Movie Analyzer":"movies" };
 const slugOf = p => SLUGS[p.name] || p.name.toLowerCase();
 /* warm the screenshots as soon as a finger or cursor lands on a card, so opening never waits on decoding */
 const warmed = new Set();
@@ -1436,6 +1444,9 @@ const CASE = {
   kwit:{ nums:[N(3,"","formaty: CSV, XLSX, PDF","formats: CSV, XLSX, PDF"),N(6,"","widoków analizy","analysis views"),N(0,"","serwerów","servers"),N(118,"","commitów","commits")],
     shots:[S("kwit-1","phone","Wyciąg CSV: wszystko rozpoznane","CSV statement: all recognised"),S("kwit-2","phone","Pulpit: pół roku wydatków","Dashboard: half a year of spending"),S("kwit-3","phone","Kiedy wydajesz i wydatki w czasie","When you spend, and spending over time"),S("kwit-4","phone","Warto wiedzieć: do odzyskania","Good to know: money to win back"),S("kwit-5","phone","Koperty i przekroczenia","Envelopes and overruns"),S("kwit-6","phone","Dokąd to zmierza i typowy dzień","Where it's heading, and a typical day"),S("kwit-7","phone","Ciekawostki z Twoich wydatków","Trivia from your spending"),S("kwit-8","phone","Portfel inwestycyjny","Investment portfolio")],
     flow:[F("🏦","Wyciąg CSV, XLSX albo PDF","CSV, XLSX or PDF statement"),F("🔍","Rozpoznaje sam","Recognised automatically"),F("🏷️","Kategorie i zachcianki","Categories and impulses"),F("📊","Wnioski i plan","Insights and a plan"),F("🔒","Wszystko zostaje na urządzeniu","Everything stays on device")] },
+  kadromat:{ nums:[N(15,"","pomiarów na każde zdjęcie","measurements per photo"),N(4,"","listy: perełki, Instagram, druk, ludzie","lists: highlights, Instagram, print, people"),N(3,"","wersje: Mac, PWA, Android","versions: Mac, PWA, Android"),N(0,"","zdjęć wysłanych na serwer","photos sent to a server")],
+    shots:[S("kadromat-1.svg","art","Ilustracja: od folderu do perełek","Illustration: from a folder to the highlights"),S("kadromat-2.svg","art","Ilustracja: profile eksportu i trzy wersje","Illustration: export profiles and three versions")],
+    flow:[F("📂","Przeciągnij folder","Drop a folder"),F("🔬","Pomiary: ostrość, światło, twarze","Measures: sharpness, light, faces"),F("🧩","Grupy podobnych ujęć","Groups of similar shots"),F("✦","Perełki i oceny z uzasadnieniem","Highlights, scored and explained"),F("📦","Eksport do folderów","Export into folders")] },
   patobox:{ nums:[N(49,"","trybów","modes"),N(5,"","dużych gier","bigger games"),N(15,"","minigier","minigames"),N(20,"s","do dołączenia","to join")],
     shots:[S("patobox-1","desktop","Karykatura: poczekalnia z kodem i graczami","Caricature: the lobby with a code and players"),S("patobox-2","phone","Gospodarz wybiera, w co gramy","The host picks what to play"),S("patobox-3","phone","Coś większego: Party, mapa, golf","Something bigger: Party, map, golf"),S("patobox-4","desktop","Pokaz trybu: Opis na GG","Mode intro: a GG status"),S("patobox-5","desktop","Za co punkty, a obok prowadzący","How to score, with the hosts"),S("patobox-6","desktop","Głosujcie na najlepszą recenzję","Vote for the best review"),S("patobox-7","desktop","Wyniki rundy","Round results"),S("patobox-8","desktop","Drugi wygląd: Neon","The other look: Neon")],
     flow:[F("📺","Telewizor pokazuje kod","The TV shows a code"),F("📱","Telefony dołączają","Phones join in"),F("🎲","Gospodarz wybiera tryby","The host picks modes"),F("✍️","Najgłupsze odpowiedzi","The silliest answers"),F("🗳️","Głosowanie i wyniki","Voting and results")] },

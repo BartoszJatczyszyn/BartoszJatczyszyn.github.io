@@ -71,6 +71,23 @@ const PITCH = {
     without: [PL("logowania do banku", "bank sign-in"), PL("wysyłania danych", "uploading your data"), PL("reklam", "ads")],
     cta: "app",
   },
+  kadromat: {
+    hook: PL("Po wyjeździe mam 700 zdjęć. Które z nich w ogóle pokazać?", "Home from a trip with 700 photos. Which ones do I even show?"),
+    answer: PL("Kadromat przegląda folder, zostawia najlepsze ujęcie z każdej serii i układa wszystko w foldery po krajach. Nic nie wychodzi poza twój komputer.", "Kadromat goes through a folder, keeps the best shot of every burst and files everything by country. Nothing leaves your computer."),
+    ba: [
+      [PL("Pięćdziesiąt prawie takich samych zachodów słońca", "Fifty almost identical sunsets"), PL("Zostają trzy, każde inne", "Three stay, each different")],
+      [PL("Zamknięte oczy i poruszenie wychodzą dopiero w domu", "Closed eyes and blur show up only at home"), PL("Wady krytyczne obniżają ocenę zdjęcia", "Critical flaws pull the score down")],
+      [PL("Ręczne sortowanie po krajach przez cały weekend", "A weekend of sorting by country by hand"), PL("Foldery z GPS, nazwy po polsku", "Folders from GPS, named for you")],
+    ],
+    story: PL("Z każdego wyjazdu wracałem z setkami zdjęć, z których połowa to serie tego samego kadru. Wybieranie ręczne zajmowało wieczory, a aplikacje w chmurze chciały moich zdjęć. Kadromat ocenia je jak redaktor zdjęć i tłumaczy, dlaczego wybrał akurat to.",
+              "I came back from every trip with hundreds of photos, half of them bursts of the same frame. Picking by hand took evenings and cloud apps wanted my photos. Kadromat scores them like a photo editor and explains why it chose each one."),
+    who: [PL("wracasz z wyjazdów z setkami zdjęć", "you come home from trips with hundreds of photos"), PL("chcesz wybrać najlepsze, nie wysyłając ich do chmury", "you want the best ones without uploading to a cloud"), PL("potrzebujesz zdjęć, które otworzy każdy telefon i komputer", "you need photos that open on any phone and computer")],
+    notWho: PL("szukasz edytora do retuszu. Tu liczy się wybór, a edycja jest podstawowa", "you want a retouching editor. This is about choosing, editing is basic"),
+    steps: [PL("Otwórz Kadromat i przeciągnij folder", "Open Kadromat and drop a folder in"), PL("Poczekaj na analizę, wszystko liczy się lokalnie", "Wait for the analysis, it all runs locally"), PL("Przejrzyj perełki i wyeksportuj do folderów", "Review the highlights and export into folders")],
+    chips: [PL("Bez konta", "No account"), PL("Zdjęcia zostają u ciebie", "Photos stay with you"), PL("Mac, PWA, Android", "Mac, PWA, Android")],
+    without: [PL("wysyłania zdjęć", "uploading photos"), PL("chmury", "a cloud"), PL("konta", "an account")],
+    cta: "app",
+  },
   patobox: {
     hook: PL("Zagramy w coś? Byle grali wszyscy, a nie tylko trzy osoby.", "Shall we play something? One where everyone plays, not just three people."),
     answer: PL("Telefon jest pilotem, a telewizor sceną. Gra od 2 do 20 osób, dołączenie trwa 20 sekund i nikt nie odpada.", "Your phone is the remote, the TV is the stage. Friends join in 20 seconds, two to twenty people, and nobody gets knocked out."),
