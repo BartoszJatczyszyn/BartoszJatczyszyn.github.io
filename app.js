@@ -2185,7 +2185,7 @@ $("#langBtn").addEventListener("click", () => {
 let lenis = null, lastFxY = -1;
 function initLenis(){
   try {
-    lenis = new Lenis({ lerp: .1, wheelMultiplier: .9, smoothWheel: true, prevent: n => !!(n.closest && (n.closest("dialog") || n.closest(".map-wrap"))) });
+    lenis = new Lenis({ lerp: .1, smoothWheel: false, prevent: n => !!(n.closest && (n.closest("dialog") || n.closest(".map-wrap"))) });
     /* one rAF per frame: Lenis moves the page, then the scroll effects read the same position */
     const loop = t => { lenis.raf(t); if (scrollY !== lastFxY){ lastFxY = scrollY; scrollFx(); paintScroll(); } requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
