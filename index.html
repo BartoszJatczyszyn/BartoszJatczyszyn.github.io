@@ -19,7 +19,7 @@
 <link rel="preload" as="image" href="head.png">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=78">
+<link rel="stylesheet" href="style.css?v=79">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 60 42'%3E%3Cpath fill='%23ffd43b' stroke='%230b0b0c' stroke-width='1.6' d='M17 40h33a10.5 10.5 0 0 0 1.2-20.9A13.5 13.5 0 0 0 26 13.6a10.5 10.5 0 0 0-16.6 8.8A8.8 8.8 0 0 0 17 40z'/%3E%3Cg fill='none' stroke='%230b0b0c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 1.4)'%3E%3Cpath d='M22.6 22.4V34.4M22.6 22.4h4.9a3 3 0 0 1 0 6h-4.9M22.6 28.4h5.7a3 3 0 0 1 0 6h-5.7'/%3E%3Cpath d='M37 22.4h7M42 22.4v8.4a3.6 3.6 0 0 1-7.2.3'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
@@ -253,7 +253,7 @@
       <p data-i18n="travelLead"></p>
     </div>
     <div class="travel-stats reveal">
-      <div><b class="num-sm"><span data-count="24">0</span><small>/195</small></b><span data-i18n="tvCountries"></span></div>
+      <div><b class="num-sm"><span data-count="25">0</span><small>/195</small></b><span data-i18n="tvCountries"></span></div>
       <div><b class="num-sm" data-count="25">0</b><span data-i18n="tvRegions"></span></div>
       <div><b class="num-sm"><span data-count="3.5" data-dec="1">0</span><small>%</small></b><span data-i18n="tvWorld"></span></div>
       <div><b class="num-sm">🧭</b><span data-i18n="tvRank"></span></div>
@@ -261,13 +261,13 @@
     <div class="panel sketch map-panel reveal" id="mapPanel">
       <div class="map-tools">
         <button class="tour-btn" id="tourBtn">▶︎ <span data-i18n="tvTour"></span></button>
-        <div class="sk-legend"><span><i class="pro"></i><span data-i18n="tvLegVisited"></span></span><span><i class="plan"></i><span data-i18n="tvLegPlanned"></span></span><span>🏠 <span>Kraków</span></span></div>
+        <div class="sk-legend"><span><i class="pro"></i><span data-i18n="tvLegVisited"></span></span><span>🏠 <span>Kraków</span></span></div>
       </div>
       <div class="map-wrap" id="mapWrap">
         <svg id="worldMap" role="img" aria-label="Mapa odwiedzonych krajów"></svg>
         <div class="map-count" id="mapCount" aria-hidden="true">
           <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="mc-bg"/><circle cx="22" cy="22" r="18" class="mc-fg" pathLength="100"/></svg>
-          <div><b><span id="mcNum">24</span><small>/195</small></b><span data-i18n="tvCountriesShort"></span></div>
+          <div><b><span id="mcNum">25</span><small>/195</small></b><span data-i18n="tvCountriesShort"></span></div>
         </div>
         <div class="map-zoom" aria-label="Zoom">
           <button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset">⟲</button>
@@ -281,11 +281,6 @@
       <div class="country-chips" id="countryChips"></div>
     </div>
     <div class="next-stop reveal">
-      <button class="next-card" id="nextStop">
-        <span class="ns-plane">✈️</span>
-        <span class="ns-txt"><small data-i18n="tvNextSmall"></small><b data-i18n="tvNext"></b></span>
-        <span class="ns-flag">🇲🇦</span>
-      </button>
       <button class="gq-link" id="gqLink"><span data-i18n="tvGq"></span> →</button>
     </div>
   </section>
@@ -441,8 +436,8 @@
 <canvas id="matrix" aria-hidden="true"></canvas>
 
 <script src="lenis.min.js"></script>
-<script src="eggs.js?v=78"></script>
-<script src="pitch.js?v=78"></script>
-<script src="app.js?v=78"></script>
+<script src="eggs.js?v=79"></script>
+<script src="pitch.js?v=79"></script>
+<script src="app.js?v=79"></script>
 </body>
 </html>

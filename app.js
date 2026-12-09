@@ -6,7 +6,7 @@ const T = {
     roles:["programistą","triathlonistą","maratończykiem","ultrasem","graczem","kinomaniakiem","fanem Disneya","wiecznym uczniem"],
     lead:"Ciągle o czymś myślę. Czasem wychodzi z tego aplikacja, a czasem 100 km w górach.",
     ctaProjects:"Zobacz projekty", scrollHint:"zajrzyj do głowy",
-    thoughts:["💡 nowa apka?","🏃 jeszcze 5 km…","🍿 jeszcze jeden odcinek","🎲 jeszcze jedna partia","🧠 a gdyby tak… AI?","🌍 dokąd teraz?","🇲🇦 Maroko?","🎧 nowy album?","📚 jeszcze jeden rozdział","☕ najpierw kawa","🍯 …trochę miodu?"],
+    thoughts:["💡 nowa apka?","🏃 jeszcze 5 km…","🍿 jeszcze jeden odcinek","🎲 jeszcze jedna partia","🧠 a gdyby tak… AI?","🌍 dokąd teraz?","🎧 nowy album?","📚 jeszcze jeden rozdział","☕ najpierw kawa","🍯 …trochę miodu?"],
     knock:"puk!", gotIt:"💡 Mam!",
     marquee:["pomysły","kod","triathlon","kino","gry","planszówki","książki","Disney","polski rap","maraton","ultra","AGH","nauka","Kraków"],
     sProjects:"projektów", sCommits:"commitów", sMarathon:"km maratonu", sUltra:"km ultra", sDegrees:"dyplomy AGH",
@@ -49,7 +49,7 @@ const T = {
     roles:["developer","triathlete","marathoner","ultrarunner","gamer","movie buff","Disney fan","lifelong learner"],
     lead:"Always thinking about something. Sometimes it turns into an app, sometimes into 100 km in the mountains.",
     ctaProjects:"See projects", scrollHint:"peek inside my head",
-    thoughts:["💡 new app?","🏃 just 5 more km…","🍿 one more episode","🎲 one more game","🧠 what if… AI?","🌍 where to next?","🇲🇦 Morocco?","🎧 new album?","📚 one more chapter","☕ coffee first","🍯 …a little honey?"],
+    thoughts:["💡 new app?","🏃 just 5 more km…","🍿 one more episode","🎲 one more game","🧠 what if… AI?","🌍 where to next?","🎧 new album?","📚 one more chapter","☕ coffee first","🍯 …a little honey?"],
     knock:"knock!", gotIt:"💡 Got it!",
     marquee:["ideas","code","triathlon","movies","games","board games","books","Disney","Polish rap","marathon","ultra","AGH","learning","Kraków"],
     sProjects:"projects", sCommits:"commits", sMarathon:"km marathon", sUltra:"km ultra", sDegrees:"AGH degrees",
@@ -404,7 +404,7 @@ const BUBBLES = [
   { id:"disney", e:"🏰", r:48, act:"sparkle", pl:["Disney","Bajki, które nie starzeją się nigdy."], en:["Disney","Classics that never get old."] },
   { id:"rap", e:"🎧", r:50, pl:["Polski rap","Taco Hemingway, Quebonafide i spółka."], en:["Polish rap","Taco Hemingway, Quebonafide and friends."] },
   { id:"gym", e:"🏋️", r:48, pl:["Siłownia","Trening siłowy, żeby nogi wytrzymały kolejne ultra."], en:["Gym","Strength training, so the legs survive the next ultra."] },
-  { id:"travel", e:"✈️", r:56, pl:["Podróże","24 kraje, nowe kultury i historia. Następny przystanek: Maroko."], en:["Travel","24 countries, new cultures and history. Next stop: Morocco."] },
+  { id:"travel", e:"✈️", r:56, pl:["Podróże","25 krajów, nowe kultury i historia."], en:["Travel","25 countries, new cultures and history."] },
   { id:"photo", e:"📷", r:46, pl:["Fotografia","Kadr wszędzie tam, gdzie poniosą nogi."], en:["Photography","A frame wherever my legs take me."] },
   { id:"hike", e:"🥾", r:48, pl:["Góry","Wędrówki górskie, czyli ultra w wersji spacerowej."], en:["Mountains","Hiking: the ultra, at walking pace."] },
   { id:"dance", e:"💃", r:44, pl:["Taniec","Kiedy muzyka gra, nogi same idą."], en:["Dance","When the music plays, the feet follow."] },
@@ -1106,10 +1106,10 @@ const TRAVEL = [
   { key:"Georgia", geo:"Georgia", flag:"🇬🇪", pl:"Gruzja", en:"Georgia", cont:"as" },
   { key:"UAE", geo:"United Arab Emirates", flag:"🇦🇪", pl:"ZEA", en:"UAE", cont:"as" },
   { key:"Thailand", geo:"Thailand", flag:"🇹🇭", pl:"Tajlandia", en:"Thailand", at:[100.5,15], cont:"as" },
-  { key:"Laos", geo:"Laos", flag:"🇱🇦", pl:"Laos", en:"Laos", cont:"as" }
+  { key:"Laos", geo:"Laos", flag:"🇱🇦", pl:"Laos", en:"Laos", cont:"as" },
+  { key:"Morocco", geo:"Morocco", flag:"🇲🇦", pl:"Maroko", en:"Morocco", at:[-6.5,31.8], cont:"af" }
 ];
-const PLANNED = { key:"Morocco", geo:"Morocco", flag:"🇲🇦", pl:"Maroko", en:"Morocco", npl:"w planie", nen:"planned", at:[-6.5,31.8], cont:"af", plan:true };
-const ALL_PLACES = [...TRAVEL, PLANNED];
+const ALL_PLACES = TRAVEL;
 const BY_KEY = new Map(ALL_PLACES.map(c => [c.key, c]));
 const WORLD_TOTAL = 195;
 const CONTINENTS = [["eu","🏰",44,{pl:"Europa",en:"Europe"}],["as","🏯",48,{pl:"Azja",en:"Asia"}],["af","🐪",54,{pl:"Afryka",en:"Africa"}],["na","🗽",23,{pl:"Ameryka Płn.",en:"N. America"}],["sa","🦙",12,{pl:"Ameryka Płd.",en:"S. America"}],["oc","🦘",14,{pl:"Oceania",en:"Oceania"}]];
@@ -1137,7 +1137,7 @@ async function buildMap(){
   const sphere = g.append("path").attr("class", "sphere");
   const grat = g.append("path").attr("class", "graticule");
   const base = g.append("g"), visitedL = g.append("g"), arcs = g.append("g"), pins = g.append("g");
-  base.selectAll("path").data(feats).join("path").attr("class", f => "land" + (f.properties.name === PLANNED.geo ? " planned" : "")).attr("data-name", f => f.properties.name === PLANNED.geo ? PLANNED.key : null);
+  base.selectAll("path").data(feats).join("path").attr("class", "land");
   ALL_PLACES.filter(c => !c.plan).forEach(c => {
     const f = byName.get(c.geo); if (!f) return;
     const p = visitedL.append("path").datum(f).attr("class", "land visited" + (c.key === "Poland" ? " home" : "")).attr("data-name", c.key);
@@ -1192,7 +1192,6 @@ async function buildMap(){
     const k = keyAt(e); if (!k) return;
     if (k === "Poland") homeTap();
     stopTour();
-    if (k === PLANNED.key) nextStop();
     tip.classList.remove("on");
     flyTo(k);
   };
@@ -1237,8 +1236,6 @@ function fitMap(animate){
     const list = TRAVEL.slice(1).map(c => [c, anchor(c)]).filter(x => x[1]);
     st.arcFor = {}; list.forEach(([c, a]) => st.arcFor[c.key] = arc(a));
     st.arcs.selectAll("path.arc:not(.plan)").data(list).join("path").attr("class", "arc").attr("pathLength", 1).attr("data-name", d => d[0].key).attr("d", d => arc(d[1])).style("transition-delay", (d, i) => (i * 0.05) + "s");
-    const pa = anchor(PLANNED); st.arcFor[PLANNED.key] = arc(pa);
-    st.arcs.selectAll("path.plan").data([pa]).join("path").attr("class", "arc plan").attr("pathLength", 1).attr("d", arc(pa));
     st.pins.selectAll("*").remove();
     list.forEach(([c, a], i) => st.pins.append("circle").attr("class", "vdot").attr("cx", a[0]).attr("cy", a[1]).attr("r", 2.6).style("animation-delay", (0.6 + i * 0.05) + "s"));
     st.pins.append("circle").attr("class", "home-ring").attr("cx", home[0]).attr("cy", home[1]).attr("r", 5);
@@ -1262,7 +1259,6 @@ function hotCountry(key, pin){
   const d = key && mapState.arcFor && mapState.arcFor[key];
   if (d){ const dot = mapState.pins.append("circle").attr("class", "tdot").attr("r", 4 / Math.pow(mapState.k || 1, .85)); dot.append("animateMotion").attr("dur", "1.3s").attr("repeatCount", "indefinite").attr("path", d); }
   mapState.visitedL.selectAll("path").classed("hot", function(){ return key && this.dataset.name === key; });
-  mapState.base.selectAll("path.planned").classed("hot", key === PLANNED.key);
   mapState.arcs.selectAll("path").classed("hot", function(){ return key && this.dataset.name === key; });
   $$(".cchip").forEach(c => c.classList.toggle("hot", c.dataset.name === key));
 }
@@ -1275,8 +1271,8 @@ function renderCountryChips(){
   const chip = c => `<button class="cchip${c.plan ? " plan" : ""}" data-name="${c.key}">${c.flag} ${esc(tName(c))}${tNote(c) ? ` <small>${esc(tNote(c))}</small>` : ""}</button>`;
   $("#countryChips").innerHTML = ALL_PLACES.map(chip).join("");
   $("#continents").innerHTML = CONTINENTS.map(([id, e, total, name]) => {
-    const n = TRAVEL.filter(c => c.cont === id).length, planned = PLANNED.cont === id;
-    return `<button class="cont${n ? " got" : ""}" data-c="${id}"><span class="ce">${e}</span><span class="cn">${esc(name[lang])}</span><b>${n}<small>/${total}</small></b><i style="--w:${Math.max(n ? 4 : 0, n / total * 100)}%"></i>${planned ? `<em>+1 ${lang === "pl" ? "w planie" : "planned"}</em>` : ""}</button>`;
+    const n = TRAVEL.filter(c => c.cont === id).length;
+    return `<button class="cont${n ? " got" : ""}" data-c="${id}"><span class="ce">${e}</span><span class="cn">${esc(name[lang])}</span><b>${n}<small>/${total}</small></b><i style="--w:${Math.max(n ? 4 : 0, n / total * 100)}%"></i></button>`;
   }).join("");
 }
 $("#countryChips").addEventListener("pointerover", e => { const c = e.target.closest(".cchip"); hotCountry(c ? c.dataset.name : null); });
@@ -1286,7 +1282,6 @@ $("#countryChips").addEventListener("pointerleave", () => $("#mapTip").classList
 $("#countryChips").addEventListener("click", e => {
   const c = e.target.closest(".cchip"); if (!c) return;
   stopTour();
-  if (c.dataset.name === PLANNED.key) nextStop();
   flyTo(c.dataset.name);
   const m = $("#mapWrap").getBoundingClientRect();
   if (m.top < 0 || m.bottom > innerHeight) (typeof smoothTo === "function" ? smoothTo($("#mapWrap"), -90) : $("#mapWrap").scrollIntoView({ behavior: "smooth" }));
@@ -1376,15 +1371,6 @@ $("#continents").addEventListener("click", e => {
   $$(".cont").forEach(x => x.classList.toggle("sel", x === t));
 });
 
-function nextStop(){
-  const row = document.createElement("div");
-  row.className = "caravan"; row.textContent = "🐪 🐫 🐪   🌴";
-  document.body.appendChild(row);
-  row.animate([{ transform:`translateX(${innerWidth + 40}px)` }, { transform:"translateX(-420px)" }], { duration: 4200, easing: "linear" }).onfinish = () => row.remove();
-  banner(`🇲🇦 ${T[lang].tvBanner}<small>${T[lang].tvBannerSub}</small>`, 2800);
-  unlock("morocco");
-}
-$("#nextStop").addEventListener("click", nextStop);
 $("#copyMail").addEventListener("click", async e => {
   try { await navigator.clipboard.writeText("bartosz.jat@gmail.com"); } catch(err){ location.href = "mailto:bartosz.jat@gmail.com"; return; }
   const [x, y] = center(e.currentTarget);
@@ -1433,7 +1419,7 @@ const CASE = {
     shots:[S("inquisitio-1","phone","Respondent: ekran startowy","Respondent: the start screen"),S("inquisitio-2","desktop","Edytor, widok Historia: cała ścieżka z rozgałęzieniem","Editor, Story view: the whole path with its branch"),S("inquisitio-3","phone","Wielokrotny wybór i sortowanie","Multiple choice and ranking"),S("inquisitio-4","desktop","Widok Budowa: karty pytań i ich ustawienia","Build view: question cards and their settings"),S("inquisitio-5","phone","Strona, która pojawia się tylko po „Tak”","A page that appears only after “Yes”"),S("inquisitio-6","desktop","Przepływ: reguła „Gdy Q6 = Tak” na mapie","Flow: the “If Q6 = Yes” rule on the map"),S("inquisitio-7","phone","Tarcza priorytetów, data i skala","A priority target, a date and a scale"),S("inquisitio-8","desktop","Podgląd 1:1 i dokąd prowadzi każda odpowiedź","1:1 preview and where each answer leads"),S("inquisitio-9","desktop","Odpowiedź w module zbierania","A response in the collection module"),S("inquisitio-10","phone","Podsumowanie odpowiedzi przed zapisem","Answer summary before saving")],
     flow:[F("✏️","Edytor kwestionariusza","Questionnaire editor"),F("👀","Podgląd 1:1","1:1 preview"),F("🔗","Link dla respondenta","A link for the respondent"),F("📱","Ekran po ekranie","Screen by screen"),F("📊","Odpowiedzi i eksport","Responses and export")] },
   globequest:{ nums:[N(367,"","regionów do zamalowania","regions to paint"),N(16,"","trybów quizu","quiz modes"),N(316,"kB","granice całego świata","borders of the whole world"),N(500,"","commitów","commits")],
-    shots:[S("globequest-3","phone","Europa zamalowana regionami","Europe, painted region by region"),S("globequest-1","desktop","Moja mapa: 25 z 367 regionów, Maroko w planach","My map: 25 of 367 regions, Morocco planned"),S("globequest-4","phone","Dossier kraju: kurs, pogoda, czas, sąsiedzi","Country dossier: rates, weather, time, neighbours"),S("globequest-5","phone","Perełki w okolicy, jedna karta naraz","Nearby gems, one card at a time"),S("globequest-6","phone","Moje wyniki: 21 gier, 66% celności","My stats: 21 games, 66% accuracy"),S("globequest-7","phone","Dobra odpowiedź i ciekawostka o kraju","Right answer, plus a fact about the country"),S("globequest-8","phone","Gablota odznak","Badge cabinet"),S("globequest-2","desktop","Ekran powitalny","Welcome screen")],
+    shots:[S("globequest-3","phone","Europa zamalowana regionami","Europe, painted region by region"),S("globequest-1","desktop","Moja mapa: 25 z 367 regionów","My map: 25 of 367 regions"),S("globequest-4","phone","Dossier kraju: kurs, pogoda, czas, sąsiedzi","Country dossier: rates, weather, time, neighbours"),S("globequest-5","phone","Perełki w okolicy, jedna karta naraz","Nearby gems, one card at a time"),S("globequest-6","phone","Moje wyniki: 21 gier, 66% celności","My stats: 21 games, 66% accuracy"),S("globequest-7","phone","Dobra odpowiedź i ciekawostka o kraju","Right answer, plus a fact about the country"),S("globequest-8","phone","Gablota odznak","Badge cabinet"),S("globequest-2","desktop","Ekran powitalny","Welcome screen")],
     flow:[F("🗺️","Zamaluj, gdzie byłeś","Paint where you've been"),F("🧭","Dossier kraju","Country dossier"),F("✨","Perełki w okolicy","Nearby gems"),F("✈️","Zaplanuj trasę","Plan a route"),F("⏳","Kapsuła czasu","Time Capsule"),F("🧩","Quiz i odznaki","Quiz and badges")] },
   journai:{ nums:[N(51,"","ekranów","screens"),N(664,"","pliki testów","test files"),N(544,"","commity","commits"),N(0,"zł","kosztów utrzymania","running cost")],
     shots:[S("journai-1","phone","Rano: czy dzień idzie zgodnie z planem","Morning: is the day on plan"),S("journai-2","desktop","Panel zdrowia na komputerze","The health dashboard on desktop"),S("journai-3","phone","Ja: wynik 59 przy normie 50","Me: a score of 59 against a norm of 50"),S("journai-4","phone","Ostatnia noc: 8 godz. 8 min, wynik 96","Last night: 8 h 8 min, score 96"),S("journai-5","phone","Stres dziś, minuta po minucie","Today's stress, minute by minute"),S("journai-6","phone","Plan tygodnia, który omija ból","A weekly plan that works around pain"),S("journai-7","phone","Codzienny check-in: przesuń kartę","Daily check-in: swipe the card"),S("journai-8","phone","Podsumowanie roku: 309 dni pomiarów","Year in review: 309 days measured")],
@@ -1944,8 +1930,6 @@ function newton(){
     if (t.closest(".bubble")) return t.closest(".bubble.mini") ? "🍯" : L.cDrag;
     if (t.closest("#head")) return L.cTap;
     if (t.closest("#cloud")) return L.cThought;
-    if (t.closest('#worldMap path[data-name="Morocco"]')) return "🐪 ?";
-    if (t.closest("#nextStop")) return "🐪 ?";
     return "";
   };
   document.addEventListener("pointerover", e => {

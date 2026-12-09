@@ -27,7 +27,6 @@ const EGGS = [
   { id:"pop",     icon:"🫧", pl:["Pęknięta bańka","Kliknij dwa razy w bańkę myśli."], en:["Bubble Pop","Double-click a thought bubble."] },
   { id:"barrel",  icon:"🌀", pl:["Beczka","Wpisz „barrel” jak w starym triku Google."], en:["Barrel Roll","Type “barrel”, like the old Google trick."] },
   { id:"hundred", icon:"💯", pl:["Sto na sto","Wpisz liczbę, która łączy dystans i miejsce na Łemkowynie."], en:["A Hundred for a Hundred","Type the number that links distance and place at Łemkowyna."] },
-  { id:"morocco", icon:"🐪", pl:["Następny przystanek","Kliknij kraj, do którego dopiero jadę."], en:["Next Stop","Click the country I haven't visited yet."] },
   { id:"xylo",    icon:"🎹", pl:["Ksylofon commitów","Wykres commitów też potrafi zagrać. Stuknij kilka słupków."], en:["Commit Xylophone","The commit chart can play too. Tap a few bars."] },
   { id:"rocket",  icon:"🚀", pl:["Odliczanie","Numery sekcji to nie ozdoba. Zapal wszystkie."], en:["Countdown","Section numbers aren't decoration. Light them all."] },
   { id:"chalk",   icon:"🖍️", pl:["Kreda","To jest tablica. Spróbuj na niej porysować."], en:["Chalk","This is a chalkboard. Try drawing on it."] },
